@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلة البحث عن الكنز 🏴‍☠️ صندوق الألغاز العجيب</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Tahoma', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #4a3b32;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff4757;
+            font-size: 26px;
+            text-shadow: 2px 2px #ffa502;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #2ed573;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .puzzle-card {
+            background: #ffffff;
+            border: 4px dashed #ffa502;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .puzzle-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 3px solid #70a1ff;
+            margin-bottom: 12px;
+        }
+
+        .riddle-text {
+            font-size: 15px;
+            color: #3742fa;
+            font-weight: bold;
+            margin-bottom: 12px;
+            background: #f1f2f6;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+            border: 3px solid #ff4757;
+            border-radius: 25px;
+            outline: none;
+            text-align: center;
+            background: #fff2f2;
+        }
+
+        button {
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px #26af5f;
+            transition: 0.2s;
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px #26af5f;
+        }
+
+        .result-msg {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .correct {
+            color: #2ed573;
+        }
+
+        .wrong {
+            color: #ff4757;
+        }
+
+        #final-treasure {
+            display: none;
+            background: #fff200;
+            border: 5px solid #ff4757;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        #final-treasure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 4px solid #ff4757;
+            margin-top: 15px;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🗺️ جزيرة الكنز الغامضة 🏴‍☠️</h1>
+    <div class="subtitle">حل الألغاز الثلاثة وافتح الصندوق السحري!</div>
+
+    <!-- اللغز الأول -->
+    <div class="puzzle-card">
+        <img src="https://cdn.phototourl.com/free/2026-07-25-babcf883-e131-4093-a3fb-1504eb7366f5.jpg" alt="اللغز الأول">
+        <div class="riddle-text">🧩 اللغز الاول </div>
+        <div class="input-group">
+            <input type="text" id="answer1" placeholder="اكتب الحل هنا...">
+            <button onclick="checkAnswer(1, 'ريتاج')">تحقق من السر</button>
+            <div id="result1" class="result-msg"></div>
+        </div>
+    </div>
+
+    <!-- اللغز الثاني -->
+    <div class="puzzle-card">
+        <img src="https://cdn.phototourl.com/free/2026-07-25-84f89494-444b-49cd-a499-bf08b9b80d89.jpg" alt="اللغز الثاني">
+        <div class="riddle-text">🧩 اللغز الثاني </div>
+        <div class="input-group">
+            <input type="text" id="answer2" placeholder="اكتب الحل هنا...">
+            <button onclick="checkAnswer(2, 'شيماء')">تحقق من السر</button>
+            <div id="result2" class="result-msg"></div>
+        </div>
+    </div>
+
+    <!-- اللغز الثالث -->
+    <div class="puzzle-card">
+        <img src="https://cdn.phototourl.com/free/2026-07-25-8600968d-c4a8-4bfa-adbb-c185389a7ea7.jpg" alt="اللغز الثالث">
+        <div class="riddle-text">🧩 اللغز الثالث </div>
+        <div class="input-group">
+            <input type="text" id="answer3" placeholder="اكتب الحل هنا...">
+            <button onclick="checkAnswer(3, 'ماهر')">تحقق من السر</button>
+            <div id="result3" class="result-msg"></div>
+        </div>
+    </div>
+
+    <!-- صندوق الكنز النهائي -->
+    <div id="final-treasure">
+        <h2>🎉 هوراااي! لقد نجحت في حل اللغز الاول ! 👑💰</h2>
+        <p>أنت مغامر عبقري، لقد فتحت جميع الأقفال بنجاح وإليك اللغز الثاني :</p>
+        <img src="https://e.top4top.io/p_3858c9cpf0.jpeg" alt="صورة الكنز النهائي">
+    </div>
+
+    <script>
+        function checkAnswer(puzzleNum, correctAnswer) {
+            const input = document.getElementById('answer' + puzzleNum).value.trim();
+            const resultDiv = document.getElementById('result' + puzzleNum);
+
+            // مقارنة الإجابة (تجاهل المسافات البسيطة أو الفروق الطفيفة)
+            if (input === correctAnswer) {
+                resultDiv.innerHTML = "✨ إجابة صحيحة! لقد فتحت القفل!";
+                resultDiv.className = "result-msg correct";
+                checkAllSolved();
+            } else {
+                resultDiv.innerHTML = "❌ إجابة خاطئة يا بطل، حاول مرة أخرى!";
+                resultDiv.className = "result-msg wrong";
+            }
+        }
+
+        function checkAllSolved() {
+            const r1 = document.getElementById('result1').className.includes('correct');
+            const r2 = document.getElementById('result2').className.includes('correct');
+            const r3 = document.getElementById('result3').className.includes('correct');
+
+            if (r1 && r2 && r3) {
+                document.getElementById('final-treasure').style.display = 'block';
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }
+        }
+    </script>
+
+</body>
+</html>
